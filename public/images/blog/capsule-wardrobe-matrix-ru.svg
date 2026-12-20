@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 460" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8f9fa" />
+      <stop offset="100%" stop-color="#e9ecef" />
+    </linearGradient>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.04" />
+    </filter>
+    <style>
+      .text-step {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        fill: #71717a;
+      }
+      .text-num {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        fill: #18181b;
+      }
+      .text-body-bold {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        fill: #18181b;
+      }
+      .text-body-sub {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 11px;
+        font-weight: 400;
+        fill: #52525b;
+      }
+      .box {
+        fill: #ffffff;
+        stroke: #18181b;
+        stroke-width: 1.25;
+        rx: 12px;
+        ry: 12px;
+      }
+      .box-accent {
+        fill: #18181b;
+        stroke: #18181b;
+        stroke-width: 1.25;
+        rx: 12px;
+        ry: 12px;
+      }
+      .text-invert-num {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        fill: #ffffff;
+      }
+      .text-invert-bold {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        fill: #ffffff;
+      }
+      .text-invert-sub {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 11px;
+        font-weight: 400;
+        fill: #d4d4d8;
+      }
+    </style>
+  </defs>
+
+  <!-- Frame Background -->
+  <rect width="840" height="460" rx="16" fill="url(#bgGradient)" stroke="#d4d4d8" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="420" y="42" text-anchor="middle" class="text-step">ФОРМУЛА ЗИМНЕЙ КАПСУЛЫ ИЗ 20 ВЕЩЕЙ</text>
+
+  <!-- Row 1: 3 Cards -->
+  <!-- Card 1: Tops -->
+  <rect x="35" y="65" width="240" height="128" class="box" filter="url(#cardShadow)" />
+  <text x="155" y="102" text-anchor="middle" class="text-num">6</text>
+  <text x="155" y="126" text-anchor="middle" class="text-body-bold">База и верхний слой</text>
+  <text x="155" y="148" text-anchor="middle" class="text-body-sub">2 мерино-лонгслива, 2 рубашки,</text>
+  <text x="155" y="165" text-anchor="middle" class="text-body-sub">2 теплые водолазки</text>
+
+  <!-- Card 2: Knitwear -->
+  <rect x="300" y="65" width="240" height="128" class="box" filter="url(#cardShadow)" />
+  <text x="420" y="102" text-anchor="middle" class="text-num">4</text>
+  <text x="420" y="126" text-anchor="middle" class="text-body-bold">Средний слой и трикотаж</text>
+  <text x="420" y="148" text-anchor="middle" class="text-body-sub">2 шерстяных свитера, 1 кардиган,</text>
+  <text x="420" y="165" text-anchor="middle" class="text-body-sub">1 пиджак или плотный флис</text>
+
+  <!-- Card 3: Bottoms -->
+  <rect x="565" y="65" width="240" height="128" class="box" filter="url(#cardShadow)" />
+  <text x="685" y="102" text-anchor="middle" class="text-num">4</text>
+  <text x="685" y="126" text-anchor="middle" class="text-body-bold">Низ</text>
+  <text x="685" y="148" text-anchor="middle" class="text-body-sub">Джинсы, шерстяные брюки,</text>
+  <text x="685" y="165" text-anchor="middle" class="text-body-sub">чиносы, теплые повседневные</text>
+
+  <!-- Row 2: 2 Cards + Outcome Accent -->
+  <!-- Card 4: Outerwear -->
+  <rect x="35" y="213" width="240" height="128" class="box" filter="url(#cardShadow)" />
+  <text x="155" y="250" text-anchor="middle" class="text-num">3</text>
+  <text x="155" y="274" text-anchor="middle" class="text-body-bold">Верхняя одежда</text>
+  <text x="155" y="296" text-anchor="middle" class="text-body-sub">1 шерстяное пальто, 1 теплая парка,</text>
+  <text x="155" y="313" text-anchor="middle" class="text-body-sub">1 мембранная куртка от ветра</text>
+
+  <!-- Card 5: Footwear -->
+  <rect x="300" y="213" width="240" height="128" class="box" filter="url(#cardShadow)" />
+  <text x="420" y="250" text-anchor="middle" class="text-num">3</text>
+  <text x="420" y="274" text-anchor="middle" class="text-body-bold">Обувь</text>
+  <text x="420" y="296" text-anchor="middle" class="text-body-sub">Утепленные ботинки, челси,</text>
+  <text x="420" y="313" text-anchor="middle" class="text-body-sub">кроссовки для сухой погоды</text>
+
+  <!-- Card 6: Accent Result -->
+  <rect x="565" y="213" width="240" height="128" class="box-accent" filter="url(#cardShadow)" />
+  <text x="685" y="250" text-anchor="middle" class="text-invert-num">20 = 60+</text>
+  <text x="685" y="274" text-anchor="middle" class="text-invert-bold">Готовых сочетаний</text>
+  <text x="685" y="296" text-anchor="middle" class="text-invert-sub">Без усталости от выбора утром.</text>
+  <text x="685" y="313" text-anchor="middle" class="text-invert-sub">Все вещи сочетаются между собой.</text>
+
+  <!-- Bottom Golden Rule Banner -->
+  <rect x="35" y="368" width="770" height="58" rx="10" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.25" />
+  <text x="420" y="394" text-anchor="middle" class="text-body-bold">ПРАВИЛО ЦВЕТА: 3 БАЗОВЫХ + 1 СПОКОЙНЫЙ АКЦЕНТ</text>
+  <text x="420" y="413" text-anchor="middle" class="text-body-sub">База: графит, овсяный, молочный · Акцент: хвойный, кэмел или темно-синий · Носки, белье и перчатки не считаются.</text>
+</svg>
