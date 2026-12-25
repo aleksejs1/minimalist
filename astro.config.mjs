@@ -4,6 +4,8 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://minimalist.lv',
+  // Keep spaces between inline elements; the Astro 7 default removes them.
+  compressHTML: true,
   integrations: [
     sitemap({
       i18n: {

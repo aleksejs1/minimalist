@@ -32,7 +32,7 @@ const sortedPosts = allBlogPosts.sort((a, b) => b.data.publishedDate.getTime() -
     <div class="blog-list">
       {
         sortedPosts.map((post) => {
-          const cleanSlug = post.slug.replace(`${lang}/`, '');
+          const cleanSlug = post.id.replace(`${lang}/`, '');
           const formattedDate = new Intl.DateTimeFormat(lang === 'lv' ? 'lv-LV' : lang === 'ru' ? 'ru-RU' : 'en-US', {
             year: 'numeric',
             month: 'long',
