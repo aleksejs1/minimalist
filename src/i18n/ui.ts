@@ -25,7 +25,6 @@ export const ui = {
     'nav.packs': 'Setup Packs',
     
     // Hero
-    'hero.badge': '100% Static & Tracker-Free',
     'hero.title': 'Subtract the noise. Focus on what truly matters.',
     'hero.subtitle': 'A practical guide and ethical software catalog for embracing intentional simplicity in your physical space, digital environment, and everyday habits.',
     'hero.cta.guides': 'Explore Knowledge Base',
@@ -38,6 +37,8 @@ export const ui = {
     'section.blog.title': 'Weekly Blog',
     'section.blog.subtitle': '5-minute weekly essays on digital wellness and slow living.',
     'section.blog.all': 'View All Articles',
+    'section.blog.latest': 'Latest',
+    'section.blog.read': 'Read essay',
     'section.tools.title': 'Software & Tool Directory',
     'section.tools.subtitle': 'No-bloat, privacy-respecting, local-first software recommendations.',
     'section.tools.all': 'Browse Full Directory',
@@ -136,7 +137,6 @@ export const ui = {
     'nav.packs': 'Сборки софта',
     
     // Hero
-    'hero.badge': '100% Статика и 0 трекеров',
     'hero.title': 'Уберите лишнее. Освободите место для важного.',
     'hero.subtitle': 'Практические руководства и каталог этичного софта для перехода к осознанной простоте в вещах, цифровом пространстве и привычках.',
     'hero.cta.guides': 'Читать базу знаний',
@@ -149,6 +149,8 @@ export const ui = {
     'section.blog.title': 'Еженедельный блог',
     'section.blog.subtitle': 'Короткие 5-минутные эссе о цифровом здоровье и замедлении.',
     'section.blog.all': 'Все записи блога',
+    'section.blog.latest': 'Новое',
+    'section.blog.read': 'Читать эссе',
     'section.tools.title': 'Каталог программ и инструментов',
     'section.tools.subtitle': 'Легковесный, надежный и этичный софт без рекламы и телеметрии.',
     'section.tools.all': 'Смотреть весь каталог',
@@ -247,7 +249,6 @@ export const ui = {
     'nav.packs': 'Programmu komplekti',
     
     // Hero
-    'hero.badge': '100% Statisks un bez izsekotājiem',
     'hero.title': 'Atbrīvojies no liekā. Radi vietu svarīgajam.',
     'hero.subtitle': 'Praktiski ceļveži un ētisku programmu katalogs apzinātam vienkāršumam mājās, digitālajā vidē un ikdienas ieradumos.',
     'hero.cta.guides': 'Pētīt zināšanu bāzi',
@@ -260,6 +261,8 @@ export const ui = {
     'section.blog.title': 'Iknedēļas emuārs',
     'section.blog.subtitle': '5 minūšu esejas par digitālo labsajūtu un mierīgu dzīvesveidu.',
     'section.blog.all': 'Visi raksti',
+    'section.blog.latest': 'Jaunākais',
+    'section.blog.read': 'Lasīt eseju',
     'section.tools.title': 'Programmu un rīku katalogs',
     'section.tools.subtitle': 'Vieglas, uzticamas un ētiskas programmas bez liekas noslodzes un izsekošanas.',
     'section.tools.all': 'Pārlūkot visu katalogu',

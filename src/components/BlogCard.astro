@@ -1,0 +1,197 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations, getLocalizedPath } from '../i18n/utils';
+import type { SupportedLanguage } from '../i18n/ui';
+import { getBlogCover } from '../utils/blogCover';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  lang: SupportedLanguage;
+  /** featured: full-width latest post; large: half-width with a short text; small: title only */
+  size?: 'featured' | 'large' | 'small';
+}
+
+const { post, lang, size = 'small' } = Astro.props;
+const featured = size === 'featured';
+const t = useTranslations(lang);
+
+const imageSizes = {
+  featured: '(max-width: 760px) calc(100vw - 3rem), 520px',
+  large: '(max-width: 640px) calc(100vw - 3rem), (max-width: 920px) 50vw, 426px',
+  small: '(max-width: 640px) calc(100vw - 3rem), (max-width: 920px) 33vw, 280px',
+};
+
+const cover = getBlogCover(post);
+const cleanSlug = post.slug.replace(`${lang}/`, '');
+const { title, description, weekNumber, publishedDate, readingTimeMinutes } = post.data;
+
+const formattedDate = new Intl.DateTimeFormat(lang === 'lv' ? 'lv-LV' : lang === 'ru' ? 'ru-RU' : 'en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+}).format(publishedDate);
+---
+
+<a href={getLocalizedPath(`/blog/${cleanSlug}/`, lang)} class:list={['blog-card', 'card', size]}>
+  {
+    cover && (
+      <div class="blog-card-media">
+        <Image
+          src={cover.src}
+          alt={cover.alt}
+          widths={size === 'small' ? [320, 480, 720] : [480, 720, 1040]}
+          sizes={imageSizes[size]}
+          loading={featured ? 'eager' : 'lazy'}
+          fetchpriority={featured ? 'high' : 'auto'}
+        />
+      </div>
+    )
+  }
+  <div class="blog-card-body">
+    <div class="blog-card-meta mono text-muted">
+      {featured && <span class="blog-latest-tag">{t('section.blog.latest')}</span>}
+      {weekNumber > 0 && <span class="blog-week-tag">{t('meta.week')} {weekNumber}</span>}
+      <span>{formattedDate}</span>
+      {featured && <span>{readingTimeMinutes} {t('meta.readingTime')}</span>}
+    </div>
+    <h3 class="blog-card-title">{title}</h3>
+    {size !== 'small' && <p class="blog-card-desc text-secondary">{description}</p>}
+    {featured && <span class="blog-card-more mono">{t('section.blog.read')} →</span>}
+  </div>
+</a>
+
+<style>
+  .blog-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .blog-card-media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: var(--bg-secondary);
+  }
+
+  .blog-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .blog-card:hover .blog-card-media img {
+    transform: scale(1.03);
+  }
+
+  .blog-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.1rem 1.25rem 1.35rem;
+  }
+
+  .blog-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .blog-week-tag {
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .blog-latest-tag {
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  .blog-card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-primary);
+  }
+
+  .blog-card-desc {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .blog-card-more {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    padding-top: 0.25rem;
+  }
+
+  .large .blog-card-title {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .large .blog-card-desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .featured .blog-card-title {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  @media (min-width: 761px) {
+    .featured {
+      flex-direction: row;
+    }
+
+    .featured .blog-card-media {
+      flex: 0 0 58%;
+      aspect-ratio: auto;
+      min-height: 340px;
+      position: relative;
+    }
+
+    .featured .blog-card-media img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .featured .blog-card-body {
+      flex: 1;
+      justify-content: center;
+      gap: 0.85rem;
+      padding: 1.75rem;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .featured .blog-card-title {
+      font-size: 1.3rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blog-card-media img {
+      transition: none;
+    }
+
+    .blog-card:hover .blog-card-media img {
+      transform: none;
+    }
+  }
+</style>
