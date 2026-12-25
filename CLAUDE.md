@@ -1,7 +1,7 @@
 # CLAUDE.md — Context and Workflow for minimalist.lv
 
 ## Project Overview
-`minimalist.lv` is a multilingual static website dedicated to minimalism in lifestyle, technology, digital space, and tools. Built with Astro 5, TypeScript, Tailwind CSS / Vanilla CSS, and Pagefind.
+`minimalist.lv` is a multilingual static website dedicated to minimalism in lifestyle, technology, digital space, and tools. Built with Astro 7, TypeScript, Tailwind CSS / Vanilla CSS, and Pagefind.
 
 ## Essential Principles
 - **Languages:** English (`en`, default), Russian (`ru`), Latvian (`lv`). Every content addition must cover all 3 languages.

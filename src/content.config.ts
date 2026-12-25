@@ -1,7 +1,9 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const guidesCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/guides' }),
   schema: z.object({
     title: z.string(),
     description: z.string().max(200),
@@ -15,7 +17,7 @@ const guidesCollection = defineCollection({
 });
 
 const blogCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
     description: z.string().max(250),
@@ -30,13 +32,13 @@ const blogCollection = defineCollection({
 });
 
 const toolsCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/tools' }),
   schema: z.object({
     name: z.string(),
     tagline: z.string(),
     category: z.enum(['text-and-writing', 'note-taking', 'web-browsing', 'communication', 'task-management', 'system-utilities', 'media-and-readers', 'hardware-and-edc']),
-    websiteUrl: z.string().url(),
-    sourceCodeUrl: z.string().url().optional(),
+    websiteUrl: z.url(),
+    sourceCodeUrl: z.url().optional(),
     isOpenSource: z.boolean().default(true),
     isOfflineFirst: z.boolean().default(true),
     isZeroTelemetry: z.boolean().default(true),

@@ -108,7 +108,7 @@ const categories = categorySlugs.map((slug) => ({
       <div class="guides-grid">
         {
           sortedGuides.map((guide) => {
-            const cleanSlug = guide.slug.replace(`${lang}/`, '');
+            const cleanSlug = guide.id.replace(`${lang}/`, '');
             return (
               <a href={getLocalizedPath(`/guides/${cleanSlug}/`, lang)} class="guide-card card">
                 <div class="guide-card-header">

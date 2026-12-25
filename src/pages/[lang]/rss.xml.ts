@@ -20,14 +20,14 @@ export async function GET(context: APIContext) {
       title: guide.data.title,
       description: guide.data.description,
       pubDate: guide.data.publishedDate,
-      link: `/${lang}/guides/${guide.slug.replace(`${lang}/`, '')}/`,
+      link: `/${lang}/guides/${guide.id.replace(`${lang}/`, '')}/`,
       categories: [guide.data.category],
     })),
     ...blog.map((post) => ({
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.publishedDate,
-      link: `/${lang}/blog/${post.slug.replace(`${lang}/`, '')}/`,
+      link: `/${lang}/blog/${post.id.replace(`${lang}/`, '')}/`,
       categories: post.data.tags || ['blog'],
     })),
   ].sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());

@@ -23,7 +23,7 @@ const imageSizes = {
 };
 
 const cover = getBlogCover(post);
-const cleanSlug = post.slug.replace(`${lang}/`, '');
+const cleanSlug = post.id.replace(`${lang}/`, '');
 const { title, description, weekNumber, publishedDate, readingTimeMinutes } = post.data;
 
 const formattedDate = new Intl.DateTimeFormat(lang === 'lv' ? 'lv-LV' : lang === 'ru' ? 'ru-RU' : 'en-US', {

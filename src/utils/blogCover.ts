@@ -11,7 +11,7 @@ const COVER_PATTERN = /!\[([^\]]*)\]\((\/images\/blog\/[^)\s]+\.(?:jpe?g|png|web
 
 /** The cover is the first photo in the article body, so posts need no extra frontmatter. */
 export function getBlogCover(post: CollectionEntry<'blog'>): { src: ImageMetadata; alt: string } | null {
-  const match = post.body.match(COVER_PATTERN);
+  const match = post.body?.match(COVER_PATTERN);
   const image = match && covers[`/public${match[2]}`];
   return image ? { src: image.default, alt: match[1] } : null;
 }

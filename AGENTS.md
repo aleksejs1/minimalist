@@ -35,7 +35,7 @@
 
 ## 3. Схемы коллекций контента (Content Collections & Zod)
 
-Весь контент в `src/content/` строго валидируется схемами в `src/content/config.ts`.
+Весь контент в `src/content/` строго валидируется схемами в `src/content.config.ts`.
 
 ### Обязательные правила для Frontmatter:
 - **База знаний (`guides`):**

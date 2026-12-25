@@ -32,7 +32,7 @@ const sortedGuides = allGuides.sort((a, b) => a.data.order - b.data.order);
     <div class="guides-list">
       {
         sortedGuides.map((guide) => {
-          const cleanSlug = guide.slug.replace(`${lang}/`, '');
+          const cleanSlug = guide.id.replace(`${lang}/`, '');
           return (
             <a href={getLocalizedPath(`/guides/${cleanSlug}/`, lang)} class="guide-list-item card">
               <div class="guide-item-meta">
